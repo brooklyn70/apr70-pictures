@@ -1,0 +1,21 @@
+---
+description: Lane state-first rule - read STATE.md before anything else
+alwaysApply: true
+---
+Before anything else in every session, read this lane's STATE.md and continue from its Next 3 actions. Update STATE.md when you finish something.
+
+- STATE.md (whichever exists): Mac `/Users/marco/vault/10 Work/11 APR70 Pictures/11.03 Company Ops/website/STATE.md` · go-boxx `E:\removault\10 Work\11 APR70 Pictures\11.03 Company Ops\website\STATE.md`
+- From go-boxx, lanes open on the Mac over Remote-SSH, so the Mac path applies there too.
+- This repo's own `STATE.md` is a generated read-only copy for cloud agents (no vault): read it, don't edit it. On the Mac, after updating the vault STATE.md run `python3 ~/work/bin/sync-state.py apr70/apr70-website`.
+- Never open browser tabs or windows (no open/xdg-open, no auto-launched URLs). Marco may be on another computer. Print every URL (claude.ai/code session links, previews, PRs) in the chat as a clickable link instead.
+
+Lane details: `AGENTS.md` in this folder.
+
+<!-- gtasks-start v1 2026-11-24 (Pilot; Marco 2026-11-24: "have every lane take a peek after i hit go") -->
+## Next steps in Google Tasks (after "go")
+This lane's list: **APR 70**.
+- At session start, after Marco says "go" (after the Remote Control step and STATE.md), read it. On the Mac: `~/bin/gtasks show apr70`. Off the Mac: read the mirror `apr-70.md` in `~/vault/00 Meta/00.06 Priorities/next-steps/` (go-boxx: `E:\removault\00 Meta\00.06 Priorities\next-steps\`), or run the same command over SSH: `ssh marco@100.103.187.34 '~/bin/gtasks show apr70'`.
+- Give Marco a 1–3 line heads-up of the top open items that matter for this session.
+- When you finish a step or find a new one: `~/bin/gtasks add apr70 "short title" --notes "Source: <file or bridge id>"`. Mark finished ones: `~/bin/gtasks done apr70 "part of title"`. From other machines, prefix `ssh marco@100.103.187.34`.
+- If it says NOT_AUTHORIZED or the note is missing, say "Google Tasks not connected yet" in one line and go on. Decisions still go on the ONE ballot, not in Tasks. Details: `~/pilot-bridge/GTASKS.md`.
+<!-- gtasks-end -->

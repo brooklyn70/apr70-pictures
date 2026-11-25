@@ -180,11 +180,12 @@ Site chatbot is a standing product requirement (2026-09-19). Implement in this c
 
 Doctrine: `/Users/marco/vault/00 Meta/00.04 System/context-packs/README.md`
 
-<!-- gtasks-start v1 2026-11-24 (Pilot; Marco 2026-11-24: "have every lane take a peek after i hit go") -->
-## Next steps in Google Tasks (after "go")
+<!-- gtasks-start v2 2026-11-25 (Pilot; Marco 2026-11-24 "take a peek after i hit go", 2026-11-25 "we need to keep updating google tasks") -->
+## Next steps in Google Tasks: peek after "go", keep it updated
 This lane's list: **APR 70**.
 - At session start, after Marco says "go" (after the Remote Control step and STATE.md), read it. On the Mac: `~/bin/gtasks show apr70`. Off the Mac: read the mirror `apr-70.md` in `~/vault/00 Meta/00.06 Priorities/next-steps/` (go-boxx: `E:\removault\00 Meta\00.06 Priorities\next-steps\`), or run the same command over SSH: `ssh marco@100.103.187.34 '~/bin/gtasks show apr70'`.
 - Give Marco a 1–3 line heads-up of the top open items that matter for this session.
 - When you finish a step or find a new one: `~/bin/gtasks add apr70 "short title" --notes "Source: <file or bridge id>"`. Mark finished ones: `~/bin/gtasks done apr70 "part of title"`. From other machines, prefix `ssh marco@100.103.187.34`.
+- **Keep the list current (required, not optional).** Every time you finish a step, tick it right away with `gtasks done`; every time a new next step appears (yours or Marco's), add it with `gtasks add` and a Source note. If Marco says he did something, tick it. Before you wrap up a session, run `gtasks show` again and make sure it matches reality. Add or tick only; never delete tasks.
 - If it says NOT_AUTHORIZED or the note is missing, say "Google Tasks not connected yet" in one line and go on. Decisions still go on the ONE ballot, not in Tasks. Details: `~/pilot-bridge/GTASKS.md`.
 <!-- gtasks-end -->

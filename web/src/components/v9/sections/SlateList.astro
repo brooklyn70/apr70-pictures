@@ -45,6 +45,8 @@ type Row = {
   provenance: string | null
   meta: string | null
   img: string | null
+  imgSrcset?: string
+  credit: string | null
   dev: boolean
 }
 
@@ -65,6 +67,7 @@ const rows: Row[] = (section.rows ?? []).flatMap((row) => {
       meta: project?.metaLine || null,
       img: resolveMediaUrl(project?.heroImage as never) ?? null,
       imgSrcset: resolveMediaSrcset(project?.heroImage as never),
+      credit: project?.heroCredit || null,
       dev: Boolean(row.dev),
     },
   ]
@@ -94,15 +97,18 @@ const rows: Row[] = (section.rows ?? []).flatMap((row) => {
                   )}
                 </span>
                 {row.img && (
-                  <span class="v9-slaterow__frame" aria-hidden="true">
-                    <img
-                      src={row.img}
-                      srcset={row.imgSrcset}
-                      sizes="(max-width: 900px) 0px, 33vw"
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                    />
+                  <span class="v9-slaterow__media">
+                    <span class="v9-slaterow__frame" aria-hidden="true">
+                      <img
+                        src={row.img}
+                        srcset={row.imgSrcset}
+                        sizes="(max-width: 900px) 0px, 33vw"
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </span>
+                    {row.credit && <span class="v9-slaterow__credit">{row.credit}</span>}
                   </span>
                 )}
               </>

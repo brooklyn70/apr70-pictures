@@ -359,14 +359,18 @@ export const SiteSettings: GlobalConfig = {
       ],
     },
 
-    // ── AI mark (v13) — the on-image disclosure stamp ────────────────────────
+    // ── AI mark (v13, retired v16) ───────────────────────────────────────────
+    // Kept in schema so Postgres columns stay intact without a destructive drop;
+    // hidden in admin per Marco's 2026-12-04 ruling: credits sit below images,
+    // never stamped on top of an image.
     {
       name: 'aiMark',
       type: 'group',
-      label: 'AI Mark (on-image stamp)',
+      label: 'AI Mark (retired — credits live below images)',
       admin: {
+        hidden: true,
         description:
-          'Stamps a visible disclosure mark on AI-generated frames, on top of the caption line. Newsroom practice: the label rides the picture itself, so a screenshot or a share carries the disclosure with it. A frame counts as AI when its caption/credit line contains "AI-generated" — the same line the Methods ledger promises. Archival photographs are never stamped.',
+          'Retired in v16 (2026-12-04): all images are credited below the frame, never stamped on top of the image.',
       },
       fields: [
         {

@@ -405,6 +405,15 @@
   line-height: 1.55;
   color: var(--fg-3);
 }
+/* v16 (Marco 2026-12-04): every image credit sits below the image, right-aligned
+   (matching staging.kimacreative.com). Non-image metadata uses of .v9-capline
+   (e.g. dispatch cards, troupe company heading) stay left-aligned. */
+.v9-photofold .v9-capline,
+figure figcaption .v9-capline,
+figure figcaption.v9-capline,
+.fs__caption .v9-capline {
+  text-align: right;
+}
 .v9-capline .v9-hl { letter-spacing: 0.06em; }
 .v9-capline__credit { color: var(--fg-4); }
 .v9-capline__credit::before { content: ' \00b7\00a0'; color: var(--color-neutral); } /* N-098: --fg-5 vanished (1.97:1) */
@@ -586,22 +595,26 @@
 
 /* The frame rests in full colour, only slightly veiled, and wakes on touch.
    The v11 rest state (opacity .24 + grayscale + contrast) read as pixelation,
-   not quiet — Marco 2026-07-13, v12. It is decoration for the reader, not
-   content for a reader who cannot see it: alt="" and aria-hidden on the wrapper. */
-.v9-slaterow__frame {
+   not quiet — Marco 2026-07-13, v12. v16 (Marco 2026-12-04): every image carries
+   its credit below, right-aligned — slate row thumbnails included. */
+.v9-slaterow__media {
   display: none;
-  position: relative;
-  /* Renders project.heroImage, which is cut to scope. */
-  aspect-ratio: 2.39 / 1;
-  overflow: hidden;
-  background: #0a0908;
+  flex-direction: column;
   opacity: 0.8;
   transform: translateX(10px);
   transition:
     opacity var(--dur-slow) var(--ease-out),
     transform var(--dur-slow) var(--ease-out);
 }
-@media (min-width: 900px) { .v9-slaterow__frame { display: block; } }
+@media (min-width: 900px) { .v9-slaterow__media { display: flex; } }
+.v9-slaterow__frame {
+  display: block;
+  position: relative;
+  /* Renders project.heroImage, which is cut to scope. */
+  aspect-ratio: 2.39 / 1;
+  overflow: hidden;
+  background: #0a0908;
+}
 .v9-slaterow__frame img {
   position: absolute;
   inset: 0;
@@ -610,8 +623,19 @@
   object-fit: cover;
   display: block;
 }
-.v9-slaterow__link:hover .v9-slaterow__frame,
-.v9-slaterow__link:focus-visible .v9-slaterow__frame {
+.v9-slaterow__credit {
+  display: block;
+  padding-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--color-neutral);
+}
+.v9-slaterow__link:hover .v9-slaterow__media,
+.v9-slaterow__link:focus-visible .v9-slaterow__media {
   opacity: 1;
   transform: none;
 }
@@ -623,7 +647,7 @@
 .v9-slaterow__link:hover .v9-slaterow__cue { color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
-  .v9-slaterow__frame { transition: none; transform: none; }
+  .v9-slaterow__media { transition: none; transform: none; }
 }
 .v9-slaterow__num::before {
   content: counter(slate, decimal-leading-zero);
@@ -1005,50 +1029,8 @@
   .v9 { scroll-behavior: auto; }
 }
 
-/* ---- AI mark (v13) ----
-   The on-image disclosure stamp. Armed by Site Settings -> AI Mark: the body
-   carries data-ai-mark (corner|diagonal) + --ai-mark-text; renderers flag the
-   frames whose caption/credit carries the "AI-generated" line with
-   data-ai-frame. Fixed inks over photography (same law as the scrim):
-   the stamp rides the picture, not the theme. */
-body[data-ai-mark] [data-ai-frame] { position: relative; }
-body[data-ai-mark] [data-ai-frame]::after {
-  content: var(--ai-mark-text, "APR 70 \00B7 AI GEN");
-  position: absolute;
-  z-index: 3;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  white-space: nowrap;
-  pointer-events: none;
-}
-body[data-ai-mark='corner'] [data-ai-frame]::after {
-  /* N-108 (Neon, 2026-11-22): bottom-right sat on the last word of the headline at 390.
-     Top-right never meets the overlay words. N-101b: 11px, up from 9.28px. */
-  top: 0.75rem;
-  right: 0.75rem;
-  bottom: auto;
-  padding: 0.3rem 0.55rem;
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  color: rgb(255 255 255 / 0.85);
-  background: rgb(10 9 8 / 0.72);
-  backdrop-filter: blur(2px);
-}
-/* Full-bleed folds: the stamp sits on the content column's right edge, not 640px out in
-   the corner of a 2560 screen. */
-body[data-ai-mark='corner'] .v9-photofold__frame:not(.v9-photofold__frame--strip)[data-ai-frame]::after {
-  right: max(0.75rem, (100% - var(--v9-col)) / 2);
-}
-body[data-ai-mark='diagonal'] [data-ai-frame]::after {
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(-24deg);
-  font-size: clamp(0.8rem, 2.4vw, 1.5rem);
-  letter-spacing: 0.5em;
-  padding-left: 0.5em; /* optically re-centre the trailing tracking */
-  color: rgb(255 255 255 / 0.32);
-  text-shadow: 0 0 16px rgb(10 9 8 / 0.45);
-}
+/* On-image AI mark (v13) retired in v16 (Marco 2026-12-04):
+   all image credits live below the image, never stamped on top of it. */
 
 /* ---- /craft scroll rail (v13 deferred touch) ----
    A hairline reading-progress rail fixed to the right edge of /craft only

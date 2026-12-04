@@ -1,5 +1,12 @@
 # BRIEF — apr70-pictures (v14 on the NAS: staging.apr70.com = full site, apr70.com = holding page)
 
+**v16 IN PROGRESS (2026-12-04, Cursor Gemini 4 Neon — uncommitted in `v14`, preflight + staging deploy next):**
+- Marco's ruling: all images credited **below** the image, never stamped on top of the image (matching `staging.kimacreative.com`).
+- Removed on-image AI stamp (`data-ai-mark` / `data-ai-frame` / `body[data-ai-mark]` CSS) across `V9Layout.astro`, `v9.css`, `PhotoFold.astro`, `work/[slug].astro`, `FilmstripSlideshow.tsx`, `media.ts`; retired + hid `aiMark` in `SiteSettings.ts` (DB schema kept).
+- Right-aligned all image captions/credits (`.v9-capline` on photo folds, figures, filmstrip) and added right-aligned `.v9-slaterow__credit` below desktop slate-row thumbnails (`SlateList.astro`, `DivisionPage.astro`, `payload.ts` selecting `heroCredit`).
+- Bumped `cms/src/siteVersion.ts` to `v16`.
+- **Remaining in next fresh session (blocked here by `context-gate.sh`):** run `pnpm -C cms preflight` + `pnpm -C web build`, commit + push `main`, update staging CMS (`aiMark.enabled = false` + `v9-methods` "Images & motion" row text), code-only NAS staging deploy, verify live screenshots, update vault version note + `sync-state.py` + `gtasks`.
+
 **v15 (2026-11-25): the Neon review layer.** Branch `neon/templates`, code only, no schema change.
 - Machine surfaces say "a multimedia entertainment company"; slate counts come from `publicSlate`.
 - One provenance source; division pages get frames, co-productions and routes; Neon's texts on the gated pages.

@@ -928,6 +928,8 @@ export type V9SlateItem = {
   /** v11: the key frame. The slate used to list nine motion pictures with no
    *  pictures on it; every row now carries its own frame. */
   heroImage?: Media | number | null
+  /** v16: credit shown right-aligned beneath every slate row thumbnail. */
+  heroCredit?: string | null
 }
 
 function mapV9SlateItem(raw: unknown): V9SlateItem | null {
@@ -944,6 +946,7 @@ function mapV9SlateItem(raw: unknown): V9SlateItem | null {
     provenance: typeof doc.provenance === 'string' ? doc.provenance : null,
     metaLine: typeof doc.metaLine === 'string' ? doc.metaLine : null,
     heroImage: (doc.heroImage ?? null) as Media | number | null,
+    heroCredit: typeof doc.heroCredit === 'string' ? doc.heroCredit : null,
   }
 }
 
@@ -953,7 +956,7 @@ const V9_SLATE_PARAMS =
   '&where[publicSlate][equals]=true&sort=slateOrder&depth=1' +
   '&select[title]=true&select[slug]=true&select[slateOrder]=true&select[logline]=true' +
   '&select[shortLogline]=true&select[provenance]=true&select[metaLine]=true' +
-  '&select[heroImage]=true'
+  '&select[heroImage]=true&select[heroCredit]=true'
 
 export async function fetchV9SlateProjects(): Promise<{
   slate: V9SlateItem[]
@@ -981,7 +984,7 @@ export async function fetchDivisionSlate(division: '212' | '310' | 'nrc'): Promi
     `&where[publicSlate][equals]=true&where[division][equals]=${division}&sort=slateOrder&depth=1` +
     '&select[title]=true&select[slug]=true&select[slateOrder]=true&select[logline]=true' +
     '&select[shortLogline]=true&select[provenance]=true&select[metaLine]=true' +
-    '&select[heroImage]=true'
+    '&select[heroImage]=true&select[heroCredit]=true'
   const { data, error, stale } = await fetchSlimList<V9SlateItem>(
     `col:projects:division:${division}`,
     'projects',

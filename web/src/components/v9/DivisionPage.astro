@@ -87,15 +87,18 @@ const frameOf = (p: V9SlateItem) => ({
                     {p.metaLine && <p class="v9-slaterow__meta" set:html={renderInline(p.metaLine)} />}
                   </span>
                   {frame.src && (
-                    <span class="v9-slaterow__frame" aria-hidden="true">
-                      <img
-                        src={frame.src}
-                        srcset={frame.srcset}
-                        sizes="(max-width: 900px) 0px, 33vw"
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                      />
+                    <span class="v9-slaterow__media">
+                      <span class="v9-slaterow__frame" aria-hidden="true">
+                        <img
+                          src={frame.src}
+                          srcset={frame.srcset}
+                          sizes="(max-width: 900px) 0px, 33vw"
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </span>
+                      {p.heroCredit && <span class="v9-slaterow__credit">{p.heroCredit}</span>}
                     </span>
                   )}
                 </a>

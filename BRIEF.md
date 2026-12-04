@@ -1,11 +1,11 @@
-# BRIEF — apr70-pictures (v14 on the NAS: staging.apr70.com = full site, apr70.com = holding page)
+# BRIEF — apr70-pictures (v16 on the NAS: staging.apr70.com = full site, apr70.com = holding page)
 
-**v16 IN PROGRESS (2026-12-04, Cursor Gemini 4 Neon — uncommitted in `v14`, preflight + staging deploy next):**
+**v16 SHIPPED ON STAGING (2026-12-04, Cursor Gemini 4 Neon — `main` `d104b22`, NAS staging switched to `main`):**
 - Marco's ruling: all images credited **below** the image, never stamped on top of the image (matching `staging.kimacreative.com`).
 - Removed on-image AI stamp (`data-ai-mark` / `data-ai-frame` / `body[data-ai-mark]` CSS) across `V9Layout.astro`, `v9.css`, `PhotoFold.astro`, `work/[slug].astro`, `FilmstripSlideshow.tsx`, `media.ts`; retired + hid `aiMark` in `SiteSettings.ts` (DB schema kept).
 - Right-aligned all image captions/credits (`.v9-capline` on photo folds, figures, filmstrip) and added right-aligned `.v9-slaterow__credit` below desktop slate-row thumbnails (`SlateList.astro`, `DivisionPage.astro`, `payload.ts` selecting `heroCredit`).
 - Bumped `cms/src/siteVersion.ts` to `v16`.
-- **Remaining in next fresh session (blocked here by `context-gate.sh`):** run `pnpm -C cms preflight` + `pnpm -C web build`, commit + push `main`, update staging CMS (`aiMark.enabled = false` + `v9-methods` "Images & motion" row text), code-only NAS staging deploy, verify live screenshots, update vault version note + `sync-state.py` + `gtasks`.
+- Verified: `pnpm -C cms preflight` (exit 0), `pnpm -C web build` (exit 0), staging CMS updated via API (`site-settings.aiMark.enabled = false`, `v9-methods` Images & motion -> "labeled below every image", backups in `~/work/_backups/apr70-v16-20261204/`), code-only NAS staging deploy (backup `_deploy-backup-v16-2026-12-04`, images tagged `pre-v16-2026-12-04`), 15 staging routes 200, plain HTTP 301 -> HTTPS, live `apr70.com` unchanged (`a36eee1bee63`), headless Chromium screenshots (1440/390, dark/light): 0 AI stamps, 0 third-party requests, all credits right-aligned below images and thumbnails.
 
 **v15 (2026-11-25): the Neon review layer.** Branch `neon/templates`, code only, no schema change.
 - Machine surfaces say "a multimedia entertainment company"; slate counts come from `publicSlate`.

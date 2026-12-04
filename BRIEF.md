@@ -1,4 +1,6 @@
-# BRIEF — apr70-pictures (v16 on the NAS: staging.apr70.com = full site, apr70.com = holding page)
+# BRIEF — apr70-pictures (v17 on the NAS: staging.apr70.com = full site, apr70.com = holding page)
+
+**v17 — HOME CURTAIN (2026-12-04, Cursor Grok 4.7).** A fresh visit to Home painted the pier hero before the logo animation, because `LogoRevealIsland` mounts only after hydration. A head script in `V9Layout.astro` now adds `html.apr70-reveal-pending` before the body on `/` (skipped when the session flag is set, or when motion is reduced). An inline style paints a full-screen curtain (`#000000` dark, `#FAFAF8` light). The island removes that class in `useLayoutEffect` once its own overlay is up, and `.v9-reveal__stage` starts at opacity 0 so the wordmark does not pop. `SITE_VERSION` is `v17`. Code-only NAS deploy. Live apr70.com is not touched.
 
 **v16 SHIPPED ON STAGING (2026-12-04, Cursor Gemini 4 Neon — `main` `d104b22`, NAS staging switched to `main`):**
 - Marco's ruling: all images credited **below** the image, never stamped on top of the image (matching `staging.kimacreative.com`).

@@ -1015,6 +1015,9 @@ figure figcaption.v9-capline,
   display: flex;
   align-items: center;
   justify-content: center;
+  /* Hidden until GSAP fades it in. Without this the wordmark paints at full
+     strength for one frame, then snaps to 0 and dissolves. */
+  opacity: 0;
 }
 
 /* ---- Reduced motion: cuts only ---- */

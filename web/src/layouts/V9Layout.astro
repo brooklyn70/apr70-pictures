@@ -198,6 +198,38 @@ const panelLabels = {
         else if (theme === 'system') doc.removeAttribute('data-theme')
       })()
     </script>
+    <style is:inline>
+      /* Home curtain, painted before the hero. The class is set by the script
+         below, before the body is parsed. LogoRevealIsland removes it once its
+         own overlay is on screen. The timeout is the escape if that script
+         never arrives. Colors match tokens.css --bg-0 (dark #000, light #FAFAF8). */
+      html.apr70-reveal-pending::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 9998;
+        background: #000000;
+      }
+      html[data-theme="light"].apr70-reveal-pending::before {
+        background: #fafaf8;
+      }
+    </style>
+    <script is:inline>
+      /* Home only, once per session. Same key as LogoRevealIsland. Does not
+         set the key: a failed bundle still gets another try next visit. */
+      ;(function () {
+        var path = location.pathname.replace(/\/$/, '') || '/'
+        if (path !== '/') return
+        try {
+          if (sessionStorage.getItem('apr70:v9-reveal')) return
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        } catch (e) { return }
+        document.documentElement.classList.add('apr70-reveal-pending')
+        window.setTimeout(function () {
+          document.documentElement.classList.remove('apr70-reveal-pending')
+        }, 4500)
+      })()
+    </script>
     {/* Favicon: division icon → site icon (Payload) → the static file. The dark
         variant is only emitted if Marco actually uploaded one; browsers pick it
         via the media query and fall back to the first <link> otherwise. */}

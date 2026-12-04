@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 
 /**
@@ -10,12 +10,15 @@ import { gsap } from 'gsap'
  * - home page only, once per browser session (sessionStorage apr70:v9-reveal)
  * - total run ~2.5s, hard safety timeout, removes itself from the DOM after
  * - skipped entirely under prefers-reduced-motion or when the flag exists
- * - content renders beneath it from the start: SSR emits NOTHING here; the
- *   overlay only exists after hydration decides to play. If JS never runs
- *   the page is simply the page.
+ * - V9Layout's head script adds html.apr70-reveal-pending before the body
+ *   is parsed, so the hero never paints ahead of this animation. This
+ *   island removes that class once its own overlay is mounted.
+ * - SSR emits no overlay here. With JS off, the head script never runs
+ *   and the page is simply the page.
  */
 
 const SESSION_KEY = 'apr70:v9-reveal'
+const CURTAIN_CLASS = 'apr70-reveal-pending'
 
 // 5 pairs of holes, bottom to top (left + right at the same y level).
 const HOLE_PAIRS: [string, string][] = [
@@ -37,6 +40,13 @@ export default function LogoRevealIsland() {
   const wrapperRef = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
   const startedRef = useRef(false)
+
+  /* Drop the pre-paint curtain in the same frame the overlay appears,
+     before the browser paints, so the hero never shows between the two. */
+  useLayoutEffect(() => {
+    if (!play) return
+    document.documentElement.classList.remove(CURTAIN_CLASS)
+  }, [play])
 
   /* Decide AFTER mount — SSR renders nothing, so content is never blocked. */
   useEffect(() => {

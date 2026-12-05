@@ -79,6 +79,10 @@ export default buildConfig({
   collections: [Users, Media, Project, NewsArticle, DispatchIssue, FoundingRoll],
   globals: [Home, SiteSettings, FooterLinks, About, Contact, Jobs, Pitch, Investors, Division212, Division310, DivisionNRC, TroupePage, TroupeProgram, V9Home, V9Slate, V9Craft, V9Methods, V9Contact],
   editor: aprLexicalEditor,
+  // GraphQL off (Pilot 1725, Marco yes 2026-12-04). No site uses it: Astro reads the REST API
+  // and scripts use REST. Note: in Payload 3.84 this flag does NOT stop the POST route, so
+  // app/(payload)/api/graphql*/route.ts answer 404 themselves, and the edge nginx returns 403.
+  graphQL: { disable: true },
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

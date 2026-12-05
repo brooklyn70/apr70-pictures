@@ -115,8 +115,10 @@ services:
         condition: service_healthy
       web:
         condition: service_started
+    # Loopback only (Marco 2026-12-04): the public way in is the staging gate
+    # (password) on staging.apr70.com. No password-free 8080 on the LAN or tailnet.
     ports:
-      - '8080:80'
+      - '127.0.0.1:8080:80'
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
 

@@ -201,7 +201,10 @@ export const V9QuoteFeatureBlock: Block = {
     {
       name: 'quote',
       type: 'textarea',
-      admin: { description: 'The featured quotation, set large.' },
+      admin: {
+        description:
+          'The featured quotation, set large. Put two or more Quote features in a row and they take turns in one place, 8 seconds each, with a pause button.',
+      },
     },
     {
       name: 'cite',

@@ -1,0 +1,71 @@
+---
+/**
+ * QuoteCycle: two or more quoteFeature blocks in a row share one place and
+ * take turns, 8 seconds each (Marco 2026-12-07, /craft). The list is the CMS
+ * block order, so there is no schema field for it. All quotes sit in one grid
+ * cell: the page never changes height. The button pauses and plays. Reduced
+ * motion starts paused, without the fade. No JS: the first quote stands.
+ */
+import type { V9Section } from '../../../lib/payload'
+
+type QuoteFeatureData = Extract<V9Section, { blockType: 'quoteFeature' }>
+interface Props {
+  quotes: QuoteFeatureData[]
+}
+const { quotes } = Astro.props
+---
+
+<section class="v9-section v9-quotefeature" aria-label="Quotations">
+  <div class="v9-col">
+    <div class="v9-quotecycle">
+      {
+        quotes.map((q, i) => (
+          <div class:list={['v9-quotecycle__item', { 'is-on': i === 0 }]}>
+            <blockquote>
+              <p>{q.quote}</p>
+              {q.cite && <cite>{q.cite}</cite>}
+            </blockquote>
+            {q.note && <span class="v9-quotefeature__note">{q.note}</span>}
+          </div>
+        ))
+      }
+    </div>
+    <button class="v9-quotecycle__btn" type="button" aria-label="Pause the quotes" hidden>
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+        <path class="v9-quotecycle__pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"></path>
+        <path class="v9-quotecycle__play" d="M4 2l10 6-10 6z"></path>
+      </svg>
+    </button>
+  </div>
+</section>
+
+<script is:inline>
+  ;(function () {
+    var section = document.currentScript.previousElementSibling
+    var items = section.querySelectorAll('.v9-quotecycle__item')
+    var btn = section.querySelector('.v9-quotecycle__btn')
+    var at = 0
+    var timer = 0
+
+    function next() {
+      items[at].classList.remove('is-on')
+      at = (at + 1) % items.length
+      items[at].classList.add('is-on')
+    }
+    function play(on) {
+      clearInterval(timer)
+      timer = on ? setInterval(next, 8000) : 0
+      btn.classList.toggle('is-paused', !on)
+      btn.setAttribute('aria-label', on ? 'Pause the quotes' : 'Play the quotes')
+    }
+
+    btn.hidden = false
+    btn.addEventListener('click', function () {
+      var start = !timer
+      /* Play answers at once: the next quote shows now, not 8 seconds later. */
+      if (start) next()
+      play(start)
+    })
+    play(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  })()
+</script>

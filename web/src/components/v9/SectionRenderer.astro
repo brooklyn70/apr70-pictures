@@ -8,6 +8,7 @@ import PhotoFold from './sections/PhotoFold.astro'
 import RouteLine from './sections/RouteLine.astro'
 import TextFold from './sections/TextFold.astro'
 import QuoteFeature from './sections/QuoteFeature.astro'
+import QuoteCycle from './sections/QuoteCycle.astro'
 import SlateList from './sections/SlateList.astro'
 import Footnote from './sections/Footnote.astro'
 import Request from './sections/Request.astro'
@@ -41,10 +42,26 @@ const components: Record<string, any> = {
   moodGrid: MoodGrid,
   foundingRoll: FoundingRoll,
 }
+
+type Quote = Extract<V9Section, { blockType: 'quoteFeature' }>
+const isQuote = (s?: V9Section): s is Quote => s?.blockType === 'quoteFeature' && !!s.quote
+
+/** The run of filled quote blocks that starts at `i`. */
+function quoteRun(i: number): Quote[] {
+  const run: Quote[] = []
+  for (let s = sections[i]; isQuote(s); s = sections[++i]) run.push(s)
+  return run
+}
 ---
 
 {
-  sections.map((section) => {
+  sections.map((section, i) => {
+    /* Quote blocks in a row render once, as one cycle, at the first of them. */
+    if (isQuote(section)) {
+      if (isQuote(sections[i - 1])) return null
+      const run = quoteRun(i)
+      if (run.length > 1) return <QuoteCycle quotes={run} />
+    }
     const Component = components[section.blockType]
     return Component ? <Component section={section} page={page} /> : null
   })

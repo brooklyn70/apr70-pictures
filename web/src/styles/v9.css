@@ -563,6 +563,42 @@ figure figcaption.v9-capline,
   color: var(--fg-4);
 }
 
+/* Quote cycle: every quote in one grid cell, one visible. The old one fades out, then the new one fades in. */
+.v9-quotecycle { display: grid; align-items: center; }
+.v9-quotecycle__item {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 400ms var(--ease-out), visibility 0s 400ms;
+}
+.v9-quotecycle__item.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 600ms var(--ease-out) 400ms, visibility 0s 400ms;
+}
+.v9-quotecycle__btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-top: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg-3);
+  cursor: pointer;
+  transition: color var(--dur-quick) var(--ease-out);
+}
+.v9-quotecycle__btn[hidden] { display: none; }
+.v9-quotecycle__btn:hover { color: var(--accent); }
+.v9-quotecycle__btn.is-paused .v9-quotecycle__pause,
+.v9-quotecycle__btn:not(.is-paused) .v9-quotecycle__play { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .v9-quotecycle__item,
+  .v9-quotecycle__item.is-on { transition: none; }
+}
+
 /* ---- Slate list ---- */
 .v9-slatelist {
   list-style: none;

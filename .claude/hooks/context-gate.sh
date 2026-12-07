@@ -8,6 +8,12 @@
 
 set -uo pipefail
 
+# 2026-12-07 15:5x ET: GATE OFF. Marco, in chat: "Gate off." The gate blocked a
+# session about 20 minutes after "go" (meter 523661 against 250000) while the
+# model's own context was not full; Claude Code shortens its context by itself now.
+# To turn the gate on again, delete the next line.
+exit 0
+
 THRESHOLD=250000  # ~250KB tool output ≈ 55-60% context window
 
 INPUT=$(cat 2>/dev/null || echo "{}")

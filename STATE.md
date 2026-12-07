@@ -2,7 +2,7 @@
 # APR 70 website — STATE (repo copy)
 
 > **Short read-only copy for agents with no vault access (cloud agents).**
-> Source of truth: `~/vault/10 Work/11 APR70 Pictures/11.03 Company Ops/website/STATE.md` (on the Mac). Vault STATE updated: 2026-12-07T16:01-05:00 by Claude Code (Fable 5.2) on MacBook.
+> Source of truth: `~/vault/10 Work/11 APR70 Pictures/11.03 Company Ops/website/STATE.md` (on the Mac). Vault STATE updated: 2026-12-07T16:07-05:00 by Grok 4.7 on MacBook.
 > Cloud agents: read this; do not edit it. At END, put your end state (done / next / blockers) in the PR description.
 > The next Mac session merges it into the vault STATE.md, then refreshes this copy.
 

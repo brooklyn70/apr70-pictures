@@ -1,6 +1,6 @@
-# BRIEF — apr70-pictures (v17 on the NAS: staging.apr70.com = full site, apr70.com = holding page)
+# BRIEF — apr70-pictures (v18 on the NAS: staging.apr70.com = full site, apr70.com = holding page)
 
-**NEXT (2026-12-07, Claude Code Opus 5.5).** Marco's six site notes (rail on every page, slate hover flicker, AI credits, Mayors photographs, slate numbers, house links) are in the vault STATE.md, Next action -4. Branch `feat/rail-everywhere`. No site code written yet.
+**NEXT (2026-12-07, Claude Code Opus 5.5).** Marco's six site notes (rail on every page, slate hover flicker, AI credits, Mayors photographs, slate numbers, house links) are in the vault STATE.md, Next action -4. Branch `feat/rail-everywhere`: rail and hover fix are on staging as v18 (`bd752f3`), not merged. The rest is open.
 
 **v17 — HOME CURTAIN (2026-12-04, Cursor Grok 4.7).** A fresh visit to Home painted the pier hero before the logo animation, because `LogoRevealIsland` mounts only after hydration. A head script in `V9Layout.astro` now adds `html.apr70-reveal-pending` before the body on `/` (skipped when the session flag is set, or when motion is reduced). An inline style paints a full-screen curtain (`#000000` dark, `#FAFAF8` light). The island removes that class in `useLayoutEffect` once its own overlay is up, and `.v9-reveal__stage` starts at opacity 0 so the wordmark does not pop. `SITE_VERSION` is `v17`. Code-only NAS deploy. Live apr70.com is not touched.
 

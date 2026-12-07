@@ -2,7 +2,7 @@
 # APR 70 website — STATE (repo copy)
 
 > **Short read-only copy for agents with no vault access (cloud agents).**
-> Source of truth: `~/vault/10 Work/11 APR70 Pictures/11.03 Company Ops/website/STATE.md` (on the Mac). Vault STATE updated: 2026-12-07T15:40-05:00 by Claude Code (Fable 5.2) on MacBook.
+> Source of truth: `~/vault/10 Work/11 APR70 Pictures/11.03 Company Ops/website/STATE.md` (on the Mac). Vault STATE updated: 2026-12-07T15:16-05:00 by Claude Code (Fable 5.2) on MacBook.
 > Cloud agents: read this; do not edit it. At END, put your end state (done / next / blockers) in the PR description.
 > The next Mac session merges it into the vault STATE.md, then refreshes this copy.
 
@@ -30,7 +30,7 @@ Site work is ON again. Marco ruled ONE ballot item 532 (read 2026-11-24): "Start
 3. 2026-09-14 — The staging palette wins. Jost is the type; Futura is out. SITE_VERSION is v14 (folder `v14`, once `v10`). — APR70
 
 ## Next 3 actions
--7. START HERE IF MARCO ASKS FOR THE BALLOT REVIEW (2026-12-07 15:40 ET, Claude Code, Fable 5.2). Marco asked in this session for a review of Claude's picks for the 430 open ONE ballot items with Gemini Neon, two volleys, through the bridge. Volley 1 is back (32 challenges) and checked; the answers, volley 2 and the final line are NOT done. Everything is outside the vault: read `~/pilot-bridge/attachments/20261207-1505-one-ballot-picks/RUN-LOG.md` and continue at its NEXT. His fences: no tick and no edit on the ballot or in the vault, no ruling line to Pilot or Jobs; he okays the final line himself. This STATE holds no pick.
+-7. START HERE IF MARCO ASKS FOR THE BALLOT REVIEW (2026-12-07 15:16 ET, Claude Code, Fable 5.2). Marco asked in this session for a review of Claude's picks for the 430 open ONE ballot items with Gemini Neon, two volleys, through the bridge. Volley 1 is back (32 challenges) and checked; the answers, volley 2 and the final line are NOT done. Everything is outside the vault: read `~/pilot-bridge/attachments/20261207-1505-one-ballot-picks/RUN-LOG.md` and continue at its NEXT. His fences: no tick and no edit on the ballot or in the vault, no ruling line to Pilot or Jobs; he okays the final line himself. This STATE holds no pick.
 -6. CRAFT PAGE, WAITS (2026-12-07, Claude Code). Marco rules the 38 open Craft items on the ONE ballot (24 not ruled before, 14 put back). His answers of 1:26 and 1:28 PM are at the top of the ruled texts note. Then: one page plan for /craft, his go, then staging. Quotes that cycle (717): DONE on staging as v19, four quotes.
 -5. START HERE (2026-12-07 11:24 ET, Claude Code). **The 19 rulings of decision -10: the staging text is WRITTEN (2026-12-07, Pilot bridge `20261207-1259`, see Done). Do not run it again. 588 and "hill town" are DONE too. Picture picks: ALL DONE on staging (A3, B1, E1, J6, Da Hook C5, The Movement C1); The Mayors, ANGIB, L.A. Dolce Vita, Shadowmaster and the Slate page keep the current one. G1, G2, G4, J5 are in the library `_trash` since 14:14 (never use them).**
    - DONE 2026-12-07 on staging, text (all CMS fields, no code): 586, 587, 578, 576, 575, 574, 573, 568, 567. Fields read today: `~/work/_backups/apr70-v18-20261207/cms-read-20261207.txt`. 568 = the `routeLine` links of `v9-home`. 574 and 587 = `storyYear`. 576 and 575 = `metaLine` + `requestBody`. Follow-on DONE: Home section 10 says "five features drafted" (12:10 ET). (The 12:10 HOLD on this list was lifted by Pilot note `20261207-1259`.)

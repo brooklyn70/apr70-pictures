@@ -645,9 +645,23 @@ figure figcaption.v9-capline,
   transition: color var(--dur-quick) var(--ease-out);
 }
 .v9-slaterow__link:hover .v9-slaterow__cue { color: var(--accent); }
+/* Marco 2026-12-07: scrolling past the rows with a still pointer lit them one after
+   another, two at a time during the fades. No hover look until the page stops
+   (ScrollRail.astro sets html.is-scrolling). Links stay clickable. */
+html.is-scrolling .v9-slaterow__link:hover { background: transparent; }
+html.is-scrolling .v9-slaterow__link:hover .v9-slaterow__title { color: var(--fg-1); }
+html.is-scrolling .v9-slaterow__link:hover .v9-slaterow__cue { color: var(--color-neutral); }
+html.is-scrolling .v9-slaterow__link:hover:not(:focus-visible) .v9-slaterow__media {
+  opacity: 0.8;
+  transform: translateX(10px);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .v9-slaterow__media { transition: none; transform: none; }
+  .v9-slaterow__media,
+  html.is-scrolling .v9-slaterow__link:hover:not(:focus-visible) .v9-slaterow__media {
+    transition: none;
+    transform: none;
+  }
 }
 .v9-slaterow__num::before {
   content: counter(slate, decimal-leading-zero);
@@ -1035,12 +1049,12 @@ figure figcaption.v9-capline,
 /* On-image AI mark (v13) retired in v16 (Marco 2026-12-04):
    all image credits live below the image, never stamped on top of it. */
 
-/* ---- /craft scroll rail (v13 deferred touch) ----
-   A hairline reading-progress rail fixed to the right edge of /craft only
-   (the page owns the [data-craftrail] markup). The fill rides the native
-   CSS scroll timeline where supported; craft.astro's script drives the
-   --craftrail-p fallback and places one tick per section, lit as the fill
-   passes it. Decorative (aria-hidden), pointer-transparent, gone at 375. */
+/* ---- Scroll rail (v13 on /craft; every page since 2026-12-07) ----
+   A hairline reading-progress rail fixed to the right edge (markup and script:
+   components/v9/ScrollRail.astro). The fill rides the native CSS scroll
+   timeline where supported; the script drives the --craftrail-p fallback and
+   places one tick per section, lit as the fill passes it. Decorative
+   (aria-hidden), pointer-transparent, gone under 720px. */
 .v9-craftrail {
   position: fixed;
   top: 50%;
@@ -1052,7 +1066,7 @@ figure figcaption.v9-capline,
   pointer-events: none;
   transition: opacity var(--dur-base) var(--ease-out);
 }
-/* N-101j: hidden while the hero still sits under it (craft.astro toggles the class). */
+/* N-101j: hidden while a full-width still sits under it (ScrollRail.astro toggles the class). */
 .v9-craftrail.is-over-hero { opacity: 0; }
 .v9-craftrail__track {
   position: relative;

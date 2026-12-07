@@ -22,6 +22,7 @@ import '../styles/v9.css'
 import '../styles/themes/index.css'
 import ModeToggleIsland from '../components/islands/ModeToggleIsland'
 import ScrollTopIsland from '../components/islands/ScrollTopIsland'
+import ScrollRail from '../components/v9/ScrollRail.astro'
 import BrandMark from '../components/v9/BrandMark.astro'
 import { fetchV9Chrome, fetchSiteSettings, fetchTroupeProgram, resolveMediaUrl } from '../lib/payload'
 import { organizationJsonLd, webSiteJsonLd, canonical, V9_PAGES, LEGAL_PAGES, NAP } from '../lib/v9/site'
@@ -349,6 +350,7 @@ const panelLabels = {
     </footer>
 
     <ScrollTopIsland client:load label={chrome.topLabel} />
+    <ScrollRail />
 
     {/* ── The signature cursor, plugged back in (v11, Marco 2026-07-13) ──────
         This was never "missing". Both halves shipped in v10 and neither ran:

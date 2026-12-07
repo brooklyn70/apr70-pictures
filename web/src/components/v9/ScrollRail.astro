@@ -1,0 +1,114 @@
+---
+/**
+ * ScrollRail: the reading rail on the right edge of every page (Marco
+ * 2026-12-07; it was /craft only since v13). An accent fill tracks scroll
+ * progress, one tick per section lights as the fill passes it. Fill: native
+ * CSS scroll timeline (v9.css), with the script below as the fallback for no
+ * support and reduced motion. Decorative: aria-hidden, no pointer events,
+ * absent under 720px. Mounted once, in V9Layout, outside <main>.
+ */
+---
+
+<div class="v9-craftrail" data-craftrail aria-hidden="true">
+  <div class="v9-craftrail__track">
+    <div class="v9-craftrail__fill" data-craftrail-fill></div>
+  </div>
+</div>
+
+<script is:inline>
+  ;(function () {
+    var rail = document.querySelector('[data-craftrail]')
+    var fill = document.querySelector('[data-craftrail-fill]')
+    var main = document.getElementById('main')
+    if (!rail || !fill || !main) return
+
+    var track = fill.parentElement
+    var reduced =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    /* The CSS scroll timeline owns the fill unless unsupported or reduced
+       motion dropped it (see v9.css) — then this script drives it. */
+    var cssFill =
+      !reduced &&
+      typeof CSS !== 'undefined' &&
+      CSS.supports &&
+      CSS.supports('animation-timeline: scroll()')
+
+    /* The page's sections are main's visible children. Scripts and islands
+       (display: contents, such as the Home logo curtain) have no height. */
+    var sections = Array.prototype.filter.call(main.children, function (el) {
+      return el.offsetHeight > 0
+    })
+    var stills = main.querySelectorAll('.v9-photofold__frame')
+
+    function maxScroll() {
+      return Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+    }
+
+    /* One tick per section, placed at the scroll fraction where the fill's
+       edge meets the section top — so a tick lights exactly as the fill
+       reaches it. */
+    var ticks = []
+    function placeTicks() {
+      var max = maxScroll()
+      sections.forEach(function (el, i) {
+        var t = ticks[i]
+        if (!t) {
+          t = document.createElement('span')
+          t.className = 'v9-craftrail__tick'
+          track.appendChild(t)
+          ticks[i] = t
+        }
+        var at = Math.min(el.getBoundingClientRect().top + window.scrollY, max)
+        t.dataset.at = String(at)
+        t.style.top = (at / max) * 100 + '%'
+      })
+    }
+
+    var raf = 0
+    function update() {
+      raf = 0
+      var y = window.scrollY
+      if (!cssFill) {
+        fill.style.setProperty('--craftrail-p', String(Math.min(1, y / maxScroll())))
+      }
+      for (var i = 0; i < ticks.length; i++) {
+        ticks[i].classList.toggle('is-past', y >= Number(ticks[i].dataset.at) - 1)
+      }
+      /* N-101j: no rail over a full-width still; it fades back once the still has passed. */
+      var r = rail.getBoundingClientRect()
+      var over = Array.prototype.some.call(stills, function (el) {
+        var s = el.getBoundingClientRect()
+        return s.right > r.left && s.bottom > r.top && s.top < r.bottom
+      })
+      rail.classList.toggle('is-over-hero', over)
+      /* A page shorter than the viewport has no progress to show. */
+      rail.style.display =
+        document.documentElement.scrollHeight > window.innerHeight * 1.2 ? '' : 'none'
+    }
+    function schedule() {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    function remeasure() {
+      placeTicks()
+      schedule()
+    }
+
+    /* html.is-scrolling, on until 140ms after the last scroll event: the slate rows
+       (v9.css) hold their hover look while the page moves under a still pointer. */
+    var root = document.documentElement
+    var settle = 0
+    function onScroll() {
+      schedule()
+      root.classList.add('is-scrolling')
+      clearTimeout(settle)
+      settle = setTimeout(function () { root.classList.remove('is-scrolling') }, 140)
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', remeasure)
+    /* Images, fonts and late islands (the property filmstrip) move the section offsets. */
+    if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(main)
+    else window.addEventListener('load', remeasure)
+    remeasure()
+  })()
+</script>

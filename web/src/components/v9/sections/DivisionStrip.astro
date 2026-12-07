@@ -1,26 +1,23 @@
 ---
 /**
- * divisionStrip - the subordinate three-division row on shared surfaces (/ and
- * /slate). Per the v10 Divisions panel ruling (2026-07-12, conditions 3-4):
- * one uniform row of typographic display-face lockups, each with its discipline line
- * locked to it, each linking to its own division page, sitting beneath and
- * smaller than the APR 70 presence. The CMS field schema is unchanged (name +
- * blurb); the lockup treatment and the link are derived here in the component.
+ * divisionStrip - the three-house row of the Slate page. Per the v10 Divisions
+ * panel ruling (2026-07-12, conditions 3-4): one uniform row of typographic
+ * display-face lockups, each with its discipline line locked to it, sitting
+ * beneath and smaller than the APR 70 presence.
+ *
+ * Since v20 (Marco's ruling, 2026-12-07) each house links to its OWN website,
+ * not to /212 · /310 · /nrc, and the row lives on the Slate page only: a
+ * visitor sees the slate first and then chooses a house. The address is a
+ * setting per environment (lib/houseLinks.ts). The CMS field schema is
+ * unchanged (name + blurb); the lockup, the link and the address line are
+ * derived here in the component.
  */
 import type { V9Section } from '../../../lib/payload'
+import { houseHost, houseKeyFor, houseUrl } from '../../../lib/houseLinks'
 
 type DivisionStripData = Extract<V9Section, { blockType: 'divisionStrip' }>
 const section = Astro.props.section as DivisionStripData
 const divisions = (section.divisions ?? []).filter((d) => d.name)
-
-// Explicit lockup → division-page mapping, matched on the stable token carried
-// in each lockup name. Keeps /212 · /310 · /nrc without a new CMS field.
-function hrefFor(name: string): string | null {
-  if (name.includes('212')) return '/212'
-  if (name.includes('310')) return '/310'
-  if (/renaissance/i.test(name) || /\bNRC\b/.test(name)) return '/nrc'
-  return null
-}
 ---
 
 {
@@ -30,15 +27,20 @@ function hrefFor(name: string): string | null {
         <p class="v9-scene__slug v9-dvstrip__label">The three houses</p>
         <div class="v9-divisionstrip">
           {divisions.map((d) => {
-            const href = hrefFor(d.name as string)
+            const key = houseKeyFor(d.name as string)
             const inner = (
               <>
                 <span class="v9-division__name">{d.name}</span>
                 {d.blurb && <span class="v9-division__blurb">{d.blurb}</span>}
+                {key && (
+                  <span class="v9-division__site">
+                    {houseHost(key)} <span aria-hidden="true">&rarr;</span>
+                  </span>
+                )}
               </>
             )
-            return href ? (
-              <a class="v9-division v9-division--link" href={href}>
+            return key ? (
+              <a class="v9-division v9-division--link" href={`${houseUrl(key)}/`} rel="noopener">
                 {inner}
               </a>
             ) : (
@@ -97,6 +99,23 @@ function hrefFor(name: string): string | null {
   }
   .v9-division--link:hover .v9-division__name,
   .v9-division--link:focus-visible .v9-division__name {
+    color: var(--accent);
+  }
+  /* The address line: the house's own website, so the visitor knows the link
+     leaves apr70.com before the click. */
+  .v9-division__site {
+    order: 3;
+    margin-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    color: var(--color-muted);
+    transition: color 0.2s ease;
+  }
+  .v9-division--link:hover .v9-division__site,
+  .v9-division--link:focus-visible .v9-division__site {
     color: var(--accent);
   }
   /* The discipline line: hairline, one sentence, always locked to the mark. */

@@ -29,8 +29,11 @@ export const GET: APIRoute = async () => {
 
   // The divisions, verbatim from the public strip (v10: divisions are
   // public pages; the machine surface carries exactly the public sentences).
-  const home = await fetchV9Page('v9-home')
-  const strip = (home.page?.sections ?? []).find((s) => s.blockType === 'divisionStrip')
+  // Since v20 the strip lives on the Slate page (Home carried it before).
+  const [home, slatePage] = await Promise.all([fetchV9Page('v9-home'), fetchV9Page('v9-slate')])
+  const strip = [...(home.page?.sections ?? []), ...(slatePage.page?.sections ?? [])].find(
+    (s) => s.blockType === 'divisionStrip',
+  )
   if (strip && 'divisions' in strip && strip.divisions?.length) {
     lines.push('## Divisions', '')
     const hrefs: Record<string, string> = {

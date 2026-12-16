@@ -38,7 +38,7 @@ export const GET: APIRoute = async () => {
     '',
     '## Facts',
     '',
-    '- Scripts are written by people; Marco Caruso is the author of record.',
+    '- Scripts are written by people; Marc Andrew Caruso is the author of record.',
     '- Images and motion are machine-generated under studio direction and labeled where they appear.',
     '- Archival imagery is public domain only, verified, dated, and credited.',
     '',

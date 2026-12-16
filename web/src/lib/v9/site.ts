@@ -18,7 +18,7 @@ export const NAP = {
   locality: 'Long Island City',
   region: 'NY',
   country: 'US',
-  founder: 'Marco Caruso',
+  founder: 'Marc Andrew Caruso',
   foundingYear: '2026',
   divisions: ['(212) Pictures', '(310) Pictures', 'New Renaissance Cinema'],
 } as const
